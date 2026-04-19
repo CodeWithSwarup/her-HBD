@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Love!</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            background: #fff0f3;
+            color: #c9184a;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .container { padding: 40px 20px; }
+
+        h1 { font-size: 2.2rem; margin-bottom: 10px; }
+
+        /* Countdown Section */
+        #countdown-timer {
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: #ff4d6d;
+            margin: 30px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Question Section */
+        #question-section { display: none; margin-top: 50px; }
+        .btn-group { position: relative; min-height: 300px; margin-top: 30px; }
+        
+        button {
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.2s ease;
+        }
+
+        #yes-btn { background-color: #ff4d6d; color: white; z-index: 10; position: relative; }
+        #no-btn { 
+            background-color: #808080; 
+            color: white; 
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: 0.1s;
+            z-index: 5;
+        }
+
+        /* Final Surprise Section */
+        #final-surprise { display: none; animation: fadeIn 2s ease; }
+        
+        .message-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            white-space: pre-wrap;
+            text-align: left;
+        }
+
+        .photo-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .photo-grid img {
+            width: 90%;
+            max-width: 300px;
+            border-radius: 15px;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="countdown-section">
+        <h1>Counting down to your special day...</h1>
+        <div id="countdown-timer">00d 00h 00m 00s</div>
+        <p>Something special is waiting for you ❤️</p>
+    </div>
+
+    <div id="question-section">
+        <h1>Heyyy Hii my sweetheart! 💞</h1>
+        <h2>But first, a quick question... <br> Do you love me?</h2>
+        <div class="btn-group">
+            <button id="yes-btn" onclick="showSurprise()">YES! ❤️</button>
+            <button id="no-btn" onmouseover="moveNoButton()" onclick="moveNoButton()">No</button>
+        </div>
+    </div>
+
+    <div id="final-surprise">
+        <h1>Happiest Birthday My Baby Girl! 🎂🎈</h1>
+        
+        <div class="message-box">
+Heyyy Hii my sweetheart wishing you many many happy returns of your birthday baccha 🫂💞 , and I hope you like my gift everytime I used to write the simple msg and nothing else I can do for you , not on this birthday 💐🎈 this birthday of yours is so special for me because what all happened in our life from the starting of the year our way before it was not so good every cry feels heavier for me and you but it's okay that's what our bond makes strong and I wish to celebrate every birthday of yours, I hope your day will go good as you wish my best wishes is with you my love 💕 and what else happened just forgot between us let's start the new journey and.... I love you so so so much baccha 🫂 and I can't just forgot what you have done for me and I'm sorry to thing I do and hurt you .. and hope you like it and onces again happiest birthday my baby girl...💕❤️
+        </div>
+
+        <div class="photo-grid">
+            <img src="https://i.ibb.co/p6NfzGCZ/IMG-20250116-104123-238.jpg">
+            <img src="https://i.ibb.co/CKDbcMLP/Snapchat-297551718.jpg">
+            <img src="https://i.ibb.co/rK6dcMmQ/IMG-20240629-WA0175.jpg">
+            <img src="https://i.ibb.co/cX60ssJq/IMG-20241225-WA0015.jpg">
+            <img src="https://i.ibb.co/sd9KQ3rm/IMG-20241229-WA0006.jpg">
+            <img src="https://i.ibb.co/Gf7M8YxZ/Screenshot-2025-07-14-20-17-46-174-com-whatsapp.jpg">
+            <img src="https://i.ibb.co/STP2fJ2/IMG-20241229-WA0008.jpg">
+        </div>
+    </div>
+</div>
+
+<script>
+    // Set to 11 May 2026
+    const birthdayDate = new Date("May 11, 2026 00:00:00").getTime();
+
+    const timer = setInterval(function() {
+        const now = new Date().getTime();
+        const distance = birthdayDate - now;
+
+        const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("countdown-timer").innerHTML = d + "d " + h + "h " + m + "m " + s + "s ";
+
+        if (distance < 0) {
+            clearInterval(timer);
+            document.getElementById("countdown-section").style.display = "none";
+            document.getElementById("question-section").style.display = "block";
+        }
+    }, 1000);
+
+    function moveNoButton() {
+        const noBtn = document.getElementById("no-btn");
+        // Keeps the button within the visible area of the screen
+        const padding = 50;
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - padding);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - padding);
+        
+        noBtn.style.position = 'fixed';
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    function showSurprise() {
+        document.getElementById("question-section").style.display = "none";
+        document.getElementById("final-surprise").style.display = "block";
+        window.scrollTo(0, 0);
+    }
+</script>
+
+</body>
+</html>
